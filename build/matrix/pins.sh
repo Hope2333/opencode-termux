@@ -61,6 +61,20 @@ matrix_pins_for() {
 		2.2.3) printf '0.3.3 0.8.0 opentui-0.8.0 ot_ctx -\n' ;;
 		2.2.4) printf '0.4.0 0.8.0 opentui-0.8.0 ot_ctx -\n' ;;
 		2.2.5) printf '0.4.0 0.8.0 opentui-0.8.0 ot_ctx -\n' ;;
+		2.2.6) printf '0.4.0 0.8.1 opentui-0.8.1 ot_ctx -\n' ;;
+		2.2.7) printf '0.4.0 0.8.1 opentui-0.8.1 ot_ctx -\n' ;;
+		2.3.0) printf '0.5.2 0.8.4 opentui-0.8.4 ot_ctx -\n' ;;
+		2.3.1) printf '0.6.0 0.8.4 opentui-0.8.4 ot_ctx -\n' ;;
+		2.3.2) printf '0.6.0 0.8.4 opentui-0.8.4 ot_ctx -\n' ;;
+		2.4.0) printf '0.6.0 0.9.4 opentui-0.9.4 ot_ctx -\n' ;;
+		2.4.1) printf '0.6.0 0.9.4 opentui-0.9.4 ot_ctx -\n' ;;
+		2.4.2) printf '0.6.0 0.9.9 opentui-0.9.9 ot_ctx -\n' ;;
+		2.4.3) printf '0.6.0 0.9.9 opentui-0.9.9 ot_ctx -\n' ;;
+		2.4.4) printf '0.6.0 0.9.12 opentui-0.9.12 ot_ctx -\n' ;;
+		2.4.5) printf '0.6.0 0.9.13 opentui-0.9.13 ot_ctx -\n' ;;
+		2.4.6) printf '0.6.0 0.9.13 opentui-0.9.13 ot_ctx -\n' ;;
+		2.5.0) printf '0.6.0 0.9.13 opentui-0.9.13 ot_ctx -\n' ;;
+		2.5.1) printf '0.6.0 0.9.13 opentui-0.9.13 ot_ctx -\n' ;;
 		1.18.35) printf 'none 0.4.5 tlsdesc legacy 4.0.0-beta.103\n' ;;
 		1.19.0) printf 'none 0.4.5 tlsdesc legacy 4.0.0-beta.103\n' ;;
 		1.19.1) printf 'none 0.4.5 tlsdesc legacy 4.0.0-beta.103\n' ;;
@@ -68,19 +82,6 @@ matrix_pins_for() {
 		1.19.3) printf 'none 0.4.5 tlsdesc legacy 4.0.0-beta.103\n' ;;
 		1.19.4) printf 'none 0.4.5 tlsdesc legacy 4.0.0-beta.103\n' ;;
 		*) return 1 ;;
-	esac
-}
-
-# PTY helper package name. Upstream renamed @opencode-ai/pty -> @opencode/pty
-# in 2.2.3 (2.2.2 shipped none at all), and the platform packages follow the
-# same rename (@opencode/pty-linux-arm64-{gnu,musl}). The build used to hardcode
-# the old scope, so 2.2.3+ died at compile with
-#   Cannot find module '@opencode/pty-linux-arm64-gnu/bin/opencode-pty'.
-matrix_pty_pkg() {
-	local ver="${1:-}"
-	case "$ver" in
-		2.2.3|2.2.4|2.2.5) printf '@opencode/pty' ;;
-		*) printf '@opencode-ai/pty' ;;
 	esac
 }
 
@@ -98,8 +99,25 @@ matrix_versions() {
 		2.0.32 2.1.0 2.1.1 2.1.2 \
 		2.1.3 2.1.4 2.2.0 2.2.1 \
 		2.2.2 2.2.3 2.2.4 2.2.5 \
-		1.18.35 1.19.0 1.19.1 \
-		1.19.2 1.19.3 1.19.4
+		2.2.6 2.2.7 2.3.0 2.3.1 \
+		2.3.2 2.4.0 2.4.1 2.4.2 \
+		2.4.3 2.4.4 2.4.5 2.4.6 \
+		2.5.0 2.5.1 1.18.35 1.19.0 \
+		1.19.1 1.19.2 1.19.3 1.19.4
+}
+
+# PTY helper package name. Upstream renamed @opencode-ai/pty -> @opencode/pty
+# in 2.2.3 (2.2.2 shipped none at all), and the platform packages follow the
+# same rename (@opencode/pty-linux-arm64-{gnu,musl}). The build used to hardcode
+# the old scope, so 2.2.3+ died at compile with
+#   Cannot find module '@opencode/pty-linux-arm64-gnu/bin/opencode-pty'.
+# Generated from pins.yaml: every version >= 2.2.3 with a pty pin.
+matrix_pty_pkg() {
+	local ver="${1:-}"
+	case "$ver" in
+		2.2.3|2.2.4|2.2.5|2.2.6|2.2.7|2.3.0|2.3.1|2.3.2|2.4.0|2.4.1|2.4.2|2.4.3|2.4.4|2.4.5|2.4.6|2.5.0|2.5.1) printf '@opencode/pty' ;;
+		*) printf '@opencode-ai/pty' ;;
+	esac
 }
 
 # Resolve a lib name to an absolute .so path (empty when the build is missing).

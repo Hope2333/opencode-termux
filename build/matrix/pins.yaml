@@ -106,6 +106,90 @@ rows:
     ffi: ot_ctx
     effect: "-"
 
+  # 2.2.3+ (through 2.5.1): pty from packages/cli/package.json
+  # (@opencode/pty since the 2.2.3 rename), opentui from the root
+  # workspaces.catalog — both verified against the upstream release
+  # tags on 2026-12-11. lib names the matching bionic opentui build.
+  - from: "2.2.3"
+    to: "2.2.3"
+    pty: "0.3.3"
+    opentui: "0.8.0"
+    lib: opentui-0.8.0
+    ffi: ot_ctx
+    effect: "-"
+
+  - from: "2.2.4"
+    to: "2.2.5"
+    pty: "0.4.0"
+    opentui: "0.8.0"
+    lib: opentui-0.8.0
+    ffi: ot_ctx
+    effect: "-"
+
+  - from: "2.2.6"
+    to: "2.2.7"
+    pty: "0.4.0"
+    opentui: "0.8.1"
+    lib: opentui-0.8.1
+    ffi: ot_ctx
+    effect: "-"
+
+  - from: "2.3.0"
+    to: "2.3.0"
+    pty: "0.5.2"
+    opentui: "0.8.4"
+    lib: opentui-0.8.4
+    ffi: ot_ctx
+    effect: "-"
+
+  - from: "2.3.1"
+    to: "2.3.2"
+    pty: "0.6.0"
+    opentui: "0.8.4"
+    lib: opentui-0.8.4
+    ffi: ot_ctx
+    effect: "-"
+
+  - from: "2.4.0"
+    to: "2.4.1"
+    pty: "0.6.0"
+    opentui: "0.9.4"
+    lib: opentui-0.9.4
+    ffi: ot_ctx
+    effect: "-"
+
+  - from: "2.4.2"
+    to: "2.4.3"
+    pty: "0.6.0"
+    opentui: "0.9.9"
+    lib: opentui-0.9.9
+    ffi: ot_ctx
+    effect: "-"
+
+  - from: "2.4.4"
+    to: "2.4.4"
+    pty: "0.6.0"
+    opentui: "0.9.12"
+    lib: opentui-0.9.12
+    ffi: ot_ctx
+    effect: "-"
+
+  - from: "2.4.5"
+    to: "2.4.6"
+    pty: "0.6.0"
+    opentui: "0.9.13"
+    lib: opentui-0.9.13
+    ffi: ot_ctx
+    effect: "-"
+
+  - from: "2.5.0"
+    to: "2.5.1"
+    pty: "0.6.0"
+    opentui: "0.9.13"
+    lib: opentui-0.9.13
+    ffi: ot_ctx
+    effect: "-"
+
   # 1.18.35-1.19.3: same opentui 0.4.5 as 1.19.4, but those upstream builds
   # crash on the 3.18 kernel (measured on oscar: serve 200, TUI frame 0 B,
   # process gone). Rebuild them on effect 4.0.0-beta.103 exactly like 1.19.4 —

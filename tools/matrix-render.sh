@@ -10,8 +10,8 @@
 #   - output is byte-for-byte deterministic (versions expanded and sorted,
 #     no timestamps) so `matrix-render.sh` twice produces identical files;
 #   - the rendered file keeps the same functions/contract as before
-#     (matrix_pins_for / matrix_versions / matrix_libopentui_path / matrix_ffi_syms),
-#     so consumers need no change;
+#     (matrix_pins_for / matrix_versions / matrix_pty_pkg / matrix_libopentui_path /
+#     matrix_ffi_syms), so consumers need no change;
 #   - unknown version still returns 1 (no default row).
 #
 # Usage:
@@ -130,6 +130,22 @@ for i in range(0, len(versions), 4):
     chunk = versions[i:i + 4]
     suffix = " \\" if i + 4 < len(versions) else ""
     print("\t\t" + " ".join(chunk) + suffix)
+print("}")
+print()
+print("# PTY helper package name. Upstream renamed @opencode-ai/pty -> @opencode/pty")
+print("# in 2.2.3 (2.2.2 shipped none at all), and the platform packages follow the")
+print("# same rename (@opencode/pty-linux-arm64-{gnu,musl}). The build used to hardcode")
+print("# the old scope, so 2.2.3+ died at compile with")
+print("#   Cannot find module '@opencode/pty-linux-arm64-gnu/bin/opencode-pty'.")
+print("# Generated from pins.yaml: every version >= 2.2.3 with a pty pin.")
+renamed = [v for v in versions if vt(v) >= (2, 2, 3) and str(seen[v]["pty"]) != "none"]
+print("matrix_pty_pkg() {")
+print('\tlocal ver="${1:-}"')
+print('\tcase "$ver" in')
+if renamed:
+    print("\t\t%s) printf '@opencode/pty' ;;" % "|".join(renamed))
+print("\t\t*) printf '@opencode-ai/pty' ;;")
+print("\tesac")
 print("}")
 print()
 print("""# Resolve a lib name to an absolute .so path (empty when the build is missing).
